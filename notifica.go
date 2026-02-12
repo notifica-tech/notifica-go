@@ -45,6 +45,7 @@ type Client struct {
 	APIKeys       *APIKeyService
 	Domains       *DomainService
 	InApp         *InAppService
+	Audit         *AuditService
 }
 
 // Option configures the Client.
@@ -83,6 +84,7 @@ func NewClient(apiKey string, opts ...Option) *Client {
 	c.APIKeys = &APIKeyService{client: c}
 	c.Domains = &DomainService{client: c}
 	c.InApp = &InAppService{client: c}
+	c.Audit = &AuditService{client: c}
 
 	return c
 }
